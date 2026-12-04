@@ -1,13 +1,34 @@
 
-name: Build and test
+name: Build Minecraft 1.7.10
 
 on:
   pull_request:
-    branches: [ master, main ]
+    branches: ['1.7.10']
   push:
-    branches: [ master, main ]
+    branches: ['1.7.10']
+
+permissions:
+  contents: read
 
 jobs:
-  build-and-test:
-    uses: GTNewHorizons/GTNH-Actions-Workflows/.github/workflows/build-and-test.yml@master
-    secrets: inherit
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: |
+            8
+            17
+          cache: gradle
+      - name: Build mod JARs
+        run: bash gradlew --no-daemon --stacktrace assemble
+      - uses: actions/upload-artifact@v7
+        with:
+          name: graduated-cylinders-1.7.10
+          path: build/libs/*.jar
+          if-no-files-found: error

@@ -1,4 +1,17 @@
 // Add any additional repositories for your dependencies here.
 
 repositories {
+    ivy {
+        name = 'NotEnoughItems GitHub release'
+        url = uri('https://github.com/GTNewHorizons')
+        patternLayout {
+            artifact('[module]/releases/download/[revision]/[artifact]-[revision](-[classifier]).[ext]')
+        }
+        metadataSources {
+            artifact()
+        }
+        content {
+            includeVersion('com.github.GTNewHorizons', 'NotEnoughItems', '2.5.4-GTNH')
+        }
+    }
 }

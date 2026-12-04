@@ -11,6 +11,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidTankInfo;
 import net.minecraftforge.fluids.IFluidHandler;
 
 public class FluidHandler implements IProxyFluidHandler {
@@ -37,7 +38,8 @@ public class FluidHandler implements IProxyFluidHandler {
 	}
 
 	public int getNumTanks() {
-		return this.fluidHandler.getTankInfo(this.side).length;
+		FluidTankInfo[] tanks = this.fluidHandler.getTankInfo(this.side);
+		return tanks == null ? 0 : tanks.length;
 	}
 
 	public int fill(IProxyFluidStack resource, boolean doFill) {
